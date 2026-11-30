@@ -2,22 +2,22 @@ const BLOG_POSTS = [
   {
     slug: "network-co-ban",
     title: "Network cơ bản",
-    excerpt: "Bài nhập môn networking về TCP và UDP, 3-way handshake, HTTP và HTTPS, DNS Resolution và hành trình của một URL.",
+    excerpt: "Bốn mảnh ghép cốt lõi của networking: TCP và UDP, 3-way handshake, HTTP/HTTPS, DNS Resolution và toàn bộ hành trình sau khi nhấn Enter.",
     categorySlug: "cong-nghe",
     categoryName: "Công nghệ",
     cover: "assets/img/posts/network.png",
     date: "14 Th9",
-    readingTime: 10
+    readingTime: 8
   },
   {
     slug: "ban-co-that-su-hieu-class-khong",
     title: "Bạn Có Thật Sự Hiểu Class Không?",
-    excerpt: "Câu hỏi tưởng dễ, hoá ra mình trả lời sai từ gốc, và nhận ra rằng mình chưa hiểu class trong lập trình là gì.",
+    excerpt: "Mình từng nghĩ mình hiểu class từ năm nhất đại học, cho đến một buổi phỏng vấn bị hỏi ngược 'tại sao phải dùng class' và khựng lại mất vài giây.",
     categorySlug: "cong-nghe",
     categoryName: "Công nghệ",
     cover: "assets/img/posts/class-khuon-banh-cover.png",
     date: "28 Th8",
-    readingTime: 13
+    readingTime: 8
   },
   {
     slug: "tam-quan-trong-cua-kali",
@@ -41,8 +41,8 @@ const BLOG_POSTS = [
   },
   {
     slug: "cache-la-gi",
-    title: "Cache là gì? Hiểu từ cơ bản đến nâng cao để tối ưu hệ thống",
-    excerpt: "Cache giúp hệ thống trả dữ liệu nhanh hơn bằng cách lưu tạm kết quả đã xử lý, giảm tải cho database và tăng hiệu năng ứng dụng.",
+    title: "Cache là gì? Hiểu bản chất để tối ưu hệ thống",
+    excerpt: "Cache giúp hệ thống phản hồi nhanh hơn và giảm tải database, nhưng đi kèm nhiều đánh đổi. Từ bản chất, các pattern phổ biến đến những cú sập ngoài thực tế.",
     categorySlug: "cong-nghe",
     categoryName: "Công nghệ",
     cover: "assets/img/posts/cache-cover.svg",

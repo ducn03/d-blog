@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Network cơ bản — D-Insights</title>
-  <meta name="description" content="Bài nhập môn networking: TCP và UDP, 3-way handshake, HTTP và HTTPS, DNS Resolution và điều gì xảy ra khi bạn gõ URL vào trình duyệt.">
+  <meta name="description" content="Bốn mảnh ghép cốt lõi của networking: TCP và UDP, 3-way handshake, HTTP/HTTPS, DNS Resolution và toàn bộ hành trình sau khi bạn gõ URL rồi nhấn Enter.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -26,7 +26,7 @@
       <span class="hero__meta-dot"></span>
       <span>14 Tháng 9, 2026</span>
       <span class="hero__meta-dot"></span>
-      <span>10 phút đọc</span>
+      <span>8 phút đọc</span>
     </div>
     <div class="hero__cover">
       <img src="../assets/img/posts/network.png" alt="Minh hoạ các thiết bị kết nối trong một mạng máy tính">
@@ -36,132 +36,120 @@
   <article class="post-body">
     <!-- POST_BODY_START -->
 
-    <p>Networking là cách các thiết bị giao tiếp và trao đổi dữ liệu với nhau qua mạng. Trong bài này, mình sẽ đi chậm qua bốn khái niệm nền tảng: <strong>TCP và UDP</strong>, <strong>3-way handshake</strong>, <strong>HTTP và HTTPS</strong>, cùng <strong>DNS Resolution</strong>.</p>
+    <p>Lúc mới học lập trình web, mình hay gõ URL vào trình duyệt rồi thấy trang web hiện ra mà ít khi để ý đằng sau một cú nhấn Enter đó thực sự chạy qua những gì. Tới lúc đụng bug CORS, timeout hay SSL mới thấy thiếu kiến thức nền về mạng rất khó mò.</p>
 
-    <h2>1. TCP vs UDP</h2>
+    <p>Trong bài này, mình tóm gọn lại 4 mảnh ghép cơ bản nhất của networking theo cách dễ hình dung: <strong>TCP &amp; UDP</strong>, <strong>3-way handshake</strong>, <strong>HTTP &amp; HTTPS</strong>, và <strong>DNS Resolution</strong> — rồi ghép cả bốn lại xem chuyện gì xảy ra khi bạn mở một trang web.</p>
 
-    <p>TCP và UDP đều là <strong>giao thức vận chuyển</strong> (transport protocol), tức là cách dữ liệu được đóng gói và gửi đi ở tầng Transport trong mô hình OSI.</p>
+    <h2>1. TCP vs UDP: Chắc chắn hay nhanh gọn?</h2>
+    <p>Cả TCP và UDP đều nằm ở tầng vận chuyển (Transport), chịu trách nhiệm đóng gói và chuyển dữ liệu giữa hai máy qua mạng. Khác biệt nằm ở chỗ bạn muốn dữ liệu <strong>chắc chắn đầy đủ</strong> hay ưu tiên <strong>tốc độ trước mắt</strong>.</p>
 
-    <h3>TCP: gửi thư đảm bảo</h3>
+    <p><strong>TCP giống như gửi thư bảo đảm:</strong> trước khi gửi phải xác nhận hai đầu đều sẵn sàng, mỗi gói tin đều đánh số thứ tự, bên nhận thấy đủ thì báo lại (ACK), lỡ rơi gói nào thì gửi bù gói đó rồi ghép lại đúng thứ tự. Nhờ vậy dữ liệu không bị thiếu hay xáo trộn, nhưng đổi lại hơi tốn thời gian và thủ tục.</p>
 
-    <p>Hãy tưởng tượng TCP giống như gửi thư bảo đảm:</p>
+    <p><strong>UDP giống như gửi bưu thiếp thường:</strong> đóng gói xong là bắn thẳng đi, không bắt tay, không kiểm tra xem bên kia nhận được chưa, rớt gói thì thôi bỏ qua luôn. Đổi lại nó cực nhanh và nhẹ. Trong một cuộc gọi video hay ván game online, thà bỏ qua một khung hình bị rớt còn hơn đứng hình chờ gửi lại khung hình của 2 giây trước.</p>
 
-    <ul>
-      <li>Hai bên phải bắt tay thiết lập kết nối trước khi truyền dữ liệu.</li>
-      <li>Mỗi gói tin được đánh số thứ tự.</li>
-      <li>Bên nhận gửi xác nhận (ACK) khi đã nhận được dữ liệu.</li>
-      <li>Nếu gói tin bị mất, TCP tự động gửi lại.</li>
-      <li>Dữ liệu được sắp xếp lại đúng thứ tự trước khi đưa cho ứng dụng.</li>
-    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>TCP</th>
+          <th>UDP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thiết lập kết nối</td>
+          <td>Có (bắt tay 3 bước)</td>
+          <td>Không, gửi thẳng luôn</td>
+        </tr>
+        <tr>
+          <td>Độ tin cậy</td>
+          <td>Cao: đảm bảo đủ gói và đúng thứ tự</td>
+          <td>Không đảm bảo, có thể mất hoặc lệch thứ tự</td>
+        </tr>
+        <tr>
+          <td>Tốc độ &amp; chi phí</td>
+          <td>Chậm hơn do phải kiểm tra, gửi lại</td>
+          <td>Nhanh, overhead rất thấp</td>
+        </tr>
+        <tr>
+          <td>Thường dùng cho</td>
+          <td>HTTP/HTTPS, tải file, gửi email</td>
+          <td>Video call, livestream, game online, DNS query</td>
+        </tr>
+      </tbody>
+    </table>
 
-    <p>Đổi lại, TCP chậm hơn và tốn overhead hơn vì phải bắt tay, xác nhận, theo dõi thứ tự và retransmit khi cần.</p>
-
-    <h3>UDP: gửi bưu thiếp thường</h3>
-
-    <p>UDP giống như gửi một tấm bưu thiếp:</p>
-
-    <ul>
-      <li>Không bắt tay trước, cứ đóng gói rồi gửi đi.</li>
-      <li>Không đảm bảo gói tin đến nơi.</li>
-      <li>Không đảm bảo các gói đến đúng thứ tự.</li>
-      <li>Không tự động gửi lại khi mất gói.</li>
-    </ul>
-
-    <p>Nhờ vậy, UDP nhanh và ít overhead hơn. UDP phù hợp với video call, game online hoặc DNS query, nơi tốc độ quan trọng hơn việc giữ lại từng gói tin. Trong một cuộc gọi video, bỏ qua một frame cũ thường tốt hơn là dừng hình để chờ frame đó gửi lại.</p>
-
-    <p>TCP thường được dùng cho HTTP/HTTPS, truyền file và email, tức những trường hợp dữ liệu cần chính xác đầy đủ.</p>
-
-    <h2>2. 3-way handshake</h2>
-
-    <p>Trước khi truyền dữ liệu, TCP cần thiết lập kết nối bằng quy trình gọi là <strong>3-way handshake</strong>. Có ba bước:</p>
+    <h2>2. TCP 3-way handshake: Tại sao phải bắt tay đủ 3 bước?</h2>
+    <p>Để đảm bảo truyền nhận ổn định, trước khi gửi bất kỳ dữ liệu nào, TCP yêu cầu hai bên làm thủ tục bắt tay 3 bước:</p>
 
     <ol>
-      <li><strong>SYN:</strong> Client gửi yêu cầu kết nối tới server, kèm số thứ tự bắt đầu của mình.</li>
-      <li><strong>SYN-ACK:</strong> Server đồng ý, gửi số thứ tự của server và xác nhận đã nhận SYN từ client.</li>
-      <li><strong>ACK:</strong> Client xác nhận đã nhận phản hồi của server. Kết nối chính thức được thiết lập.</li>
+      <li><strong>SYN:</strong> Máy khách (client) gõ cửa server: <em>"Mình muốn kết nối, đây là số thứ tự bắt đầu của mình."</em></li>
+      <li><strong>SYN-ACK:</strong> Server đáp lại: <em>"Mình nghe rõ rồi, đồng ý kết nối, còn đây là số thứ tự bên mình."</em></li>
+      <li><strong>ACK:</strong> Client chốt lại: <em>"Mình nhận được phản hồi rồi, bắt đầu gửi dữ liệu nhé."</em></li>
     </ol>
 
-    <p>Tại sao cần ba bước chứ không phải hai? Vì TCP là kết nối hai chiều. Cả client và server đều cần chắc chắn rằng bên kia có thể gửi và nhận dữ liệu.</p>
-
-    <p>Nếu chỉ có SYN rồi SYN-ACK, server vẫn chưa biết chắc client có thực sự nhận được phản hồi hay không. Gói SYN-ACK có thể đã bị mất trên đường về. Bước ACK thứ ba chính là lời xác nhận cuối cùng của client: “Tôi đã nhận được phản hồi, cả hai bên có thể bắt đầu liên lạc.”</p>
+    <p>Nhiều người hay thắc mắc: sao không dừng ở 2 bước cho nhanh? Vì kết nối TCP là <strong>hai chiều</strong>. Sau bước 2, client đã biết server gửi và nhận ổn, nhưng phía server vẫn chưa chắc gói SYN-ACK mình vừa gửi đi có tới tay client hay bị rớt giữa đường. Bước ACK thứ ba chính là lời xác nhận cuối cùng để cả hai bên cùng yên tâm mở luồng dữ liệu.</p>
 
     <figure>
       <img src="../assets/img/posts/3-way-handshake.png" alt="Sơ đồ TCP 3-way handshake: client gửi SYN, server trả SYN-ACK, client gửi ACK">
-      <figcaption>TCP cần ba lượt trao đổi để cả client và server cùng xác nhận kết nối.</figcaption>
+      <figcaption>Ba bước bắt tay giúp cả client và server chắc chắn đường truyền hai chiều đều thông suốt.</figcaption>
     </figure>
 
-    <h2>3. HTTP vs HTTPS</h2>
+    <h2>3. HTTP vs HTTPS: Khác nhau ở lớp mã hóa</h2>
+    <p><strong>HTTP</strong> truyền dữ liệu dưới dạng văn bản thuần (plain text). Nếu bạn dùng Wi-Fi công cộng mà truy cập một trang chỉ có HTTP, người đứng giữa nghe lén đường truyền hoàn toàn có thể đọc được nội dung request — kể cả mật khẩu hay cookie đăng nhập.</p>
 
-    <p><strong>HTTP</strong> truyền dữ liệu dưới dạng plain text, không mã hóa. Nếu ai đó nghe lén được đường truyền, họ có thể đọc nội dung request, trong đó có thể bao gồm thông tin nhạy cảm.</p>
-
-    <p><strong>HTTPS</strong> là HTTP kết hợp với TLS (Transport Layer Security). Trước khi HTTP request được gửi, hai bên thực hiện TLS handshake để tạo một kênh liên lạc được mã hóa.</p>
-
-    <h3>TLS handshake diễn ra như thế nào?</h3>
+    <p><strong>HTTPS</strong> thực chất là HTTP chạy bên trên một lớp mã hóa gọi là <strong>TLS (Transport Layer Security)</strong>. Ngay sau khi bắt tay TCP xong, trình duyệt và server sẽ làm thêm một bước <strong>TLS handshake</strong>:</p>
 
     <ol>
-      <li>Client gửi <strong>Client Hello</strong>, thông báo các thuật toán mã hóa mà nó hỗ trợ.</li>
-      <li>Server trả về chứng chỉ số (certificate) để chứng minh danh tính và cho biết thuật toán được chọn.</li>
-      <li>Client kiểm tra chứng chỉ có hợp lệ không, thường dựa vào một Certificate Authority (CA) đáng tin cậy.</li>
-      <li>Hai bên trao đổi để tạo ra một khóa phiên dùng chung.</li>
+      <li>Trình duyệt gửi <strong>Client Hello</strong>, liệt kê các phiên bản TLS và thuật toán mã hóa mình hỗ trợ.</li>
+      <li>Server trả về chứng chỉ số (SSL/TLS certificate) để chứng minh mình đúng là chủ trang web đó, kèm thuật toán được chọn.</li>
+      <li>Trình duyệt kiểm tra xem chứng chỉ có hợp lệ và được cấp bởi tổ chức uy tín (CA) hay không.</li>
+      <li>Hai bên thống nhất một khóa phiên dùng chung, từ đó toàn bộ dữ liệu HTTP gửi qua lại đều được mã hóa.</li>
     </ol>
 
-    <p>Từ đó, dữ liệu HTTP được mã hóa bằng khóa phiên. HTTPS có thể chậm hơn một chút ở lần kết nối đầu vì phải thực hiện TCP handshake rồi TLS handshake. Tuy nhiên, sau khi kết nối được thiết lập, tốc độ truyền dữ liệu gần như không khác HTTP; session resume còn giúp giảm số bước ở những lần kết nối sau.</p>
+    <p>Nhiều người vẫn nghĩ HTTPS chậm hơn HTTP rất nhiều, nhưng thực tế chi phí chỉ nhỉnh hơn một chút ở lần kết nối đầu tiên do thêm bước bắt tay TLS. Khi kênh mã hóa đã dựng xong (chưa kể các cơ chế như TLS 1.3 hay session resumption giúp rút gọn bước bắt tay ở những lần sau), tốc độ truyền gần như tương đương mà an toàn hơn hẳn.</p>
 
     <figure>
       <img src="../assets/img/posts/HTTP-HTTPS.png" alt="Sơ đồ so sánh HTTP và HTTPS: HTTPS có thêm TLS handshake trước khi gửi HTTP request">
-      <figcaption>HTTPS có thêm bước TLS handshake để tạo kênh liên lạc được mã hóa.</figcaption>
+      <figcaption>HTTPS bọc thêm bước TLS handshake trước khi bắt đầu trao đổi HTTP request.</figcaption>
     </figure>
 
-    <h2>4. DNS Resolution</h2>
+    <h2>4. DNS Resolution: Từ tên miền ra địa chỉ IP</h2>
+    <p>Máy tính không kết nối trực tiếp bằng mấy cái tên như <code>google.com</code> hay <code>ducinsights.io.vn</code>, mà cần địa chỉ IP cụ thể. <strong>DNS (Domain Name System)</strong> đóng vai trò như cuốn danh bạ giúp dịch tên miền sang IP.</p>
 
-    <p>DNS (Domain Name System) giống như danh bạ điện thoại của Internet. Nó chuyển tên miền dễ nhớ như <code>google.com</code> thành địa chỉ IP để máy tính biết cần kết nối tới đâu.</p>
-
-    <p>Khi bạn gõ một tên miền, quá trình tra cứu thường đi theo các bước:</p>
-
+    <p>Khi bạn gõ một tên miền, máy sẽ dò từ gần đến xa để tìm IP nhanh nhất có thể:</p>
     <ol>
-      <li><strong>Browser cache:</strong> Trình duyệt kiểm tra kết quả đã lưu gần đây.</li>
-      <li><strong>OS cache:</strong> Nếu trình duyệt không có, hệ điều hành kiểm tra DNS cache của nó.</li>
-      <li><strong>Resolver:</strong> Request được gửi tới DNS resolver, thường là DNS của ISP hoặc DNS công cộng như <code>8.8.8.8</code>.</li>
-      <li><strong>Root DNS server:</strong> Root không trả IP cuối cùng mà chỉ đường tới server quản lý phần đuôi như <code>.com</code> hoặc <code>.vn</code>.</li>
-      <li><strong>TLD server:</strong> Server của phần đuôi tiếp tục chỉ tới server quản lý domain cụ thể.</li>
-      <li><strong>Authoritative name server:</strong> Đây là nơi biết chính xác IP tương ứng với tên miền và trả kết quả cuối cùng.</li>
+      <li><strong>Browser cache &amp; OS cache:</strong> Kiểm tra ngay trên máy xem gần đây đã từng hỏi tên miền này chưa.</li>
+      <li><strong>DNS Resolver:</strong> Nếu chưa có, hỏi tiếp máy chủ DNS của nhà mạng (hoặc DNS công cộng như <code>8.8.8.8</code>, <code>1.1.1.1</code>).</li>
+      <li><strong>Root server → TLD server → Authoritative server:</strong> Nếu resolver cũng chưa lưu sẵn, nó sẽ hỏi lần lượt từ máy chủ gốc (Root), qua máy chủ quản lý đuôi miền (như <code>.com</code>, <code>.vn</code>), cho tới máy chủ quản lý trực tiếp domain đó để lấy IP chuẩn.</li>
     </ol>
 
-    <p>Kết quả sau đó được cache ở nhiều tầng để những lần tra cứu tiếp theo nhanh hơn. Khi đã có IP, trình duyệt mới bắt đầu kết nối tới server.</p>
+    <p>Lấy được IP xong, kết quả sẽ được lưu cache lại ở nhiều tầng để những lần truy cập tiếp theo không phải đi hỏi lại cả vòng dài như vậy nữa.</p>
 
-    <h2>Vậy điều gì xảy ra khi bạn gõ URL và nhấn Enter?</h2>
-
-    <p>Đây là câu hỏi gộp cả bốn khái niệm trên:</p>
+    <h2>5. Ghép lại: Chuyện gì xảy ra khi bạn gõ URL và nhấn Enter?</h2>
+    <p>Đây cũng là câu hỏi kinh điển hay gặp trong các buổi phỏng vấn web, và giờ thì bạn đã có đủ mảnh ghép để trả lời trôi chảy:</p>
 
     <ol>
-      <li>DNS Resolution tìm địa chỉ IP của domain.</li>
-      <li>Client thực hiện TCP 3-way handshake tới IP đó.</li>
-      <li>Nếu là HTTPS, client và server thực hiện thêm TLS handshake.</li>
-      <li>Trình duyệt gửi HTTP request.</li>
-      <li>Server xử lý request và trả về HTML, CSS, JavaScript cùng các tài nguyên khác.</li>
-      <li>Trình duyệt tải, phân tích và render trang web trên màn hình.</li>
+      <li><strong>DNS Resolution</strong> dịch tên miền sang địa chỉ IP của server.</li>
+      <li>Trình duyệt mở kết nối tới IP đó bằng <strong>TCP 3-way handshake</strong>.</li>
+      <li>Nếu dùng HTTPS, hai bên thực hiện thêm <strong>TLS handshake</strong> để dựng kênh mã hóa.</li>
+      <li>Trình duyệt gửi <strong>HTTP request</strong> (ví dụ <code>GET /</code>).</li>
+      <li>Server xử lý rồi trả về HTML, CSS, JavaScript, hình ảnh...</li>
+      <li>Trình duyệt phân tích các file nhận được và vẽ trang web lên màn hình.</li>
     </ol>
 
     <figure>
       <img src="../assets/img/posts/DNS.jpg" alt="Sơ đồ hành trình từ trình duyệt qua DNS, TCP, TLS đến HTTP và render trang">
-      <figcaption>Luồng khái quát khi bạn gõ URL và nhấn Enter.</figcaption>
+      <figcaption>Toàn bộ luồng cơ bản từ lúc nhấn Enter cho tới khi trang web hiện ra.</figcaption>
     </figure>
 
     <blockquote>
-      <p>Mỗi lần mở một trang web là nhiều lớp giao tiếp nối tiếp nhau: DNS tìm địa chỉ, TCP mở đường, TLS bảo vệ dữ liệu, HTTP trao đổi nội dung.</p>
+      <p>Mỗi lần mở một trang web là một chuỗi phối hợp nối tiếp nhau: DNS tìm đúng địa chỉ, TCP mở đường, TLS khóa kênh cho an toàn, rồi HTTP mới bắt đầu chuyển nội dung.</p>
     </blockquote>
-
-    <h2>Câu hỏi tự kiểm tra</h2>
-
-    <p><strong>Tại sao TCP đáng tin cậy hơn UDP?</strong></p>
-    <p>Vì TCP có handshake, acknowledgment, retransmission và đảm bảo thứ tự dữ liệu. Đánh đổi là TCP chậm hơn và tốn thêm overhead.</p>
-
-    <p><strong>HTTP có phải lúc nào cũng nhanh hơn HTTPS không?</strong></p>
-    <p>Không. HTTPS có thêm chi phí handshake và mã hóa, nên lần kết nối đầu có thể chậm hơn một chút. Nhưng sau khi kết nối thiết lập xong, khác biệt tốc độ thường rất nhỏ và HTTPS an toàn hơn nhiều.</p>
 
     <hr>
 
-    <p>Nắm được bốn khái niệm này là bạn đã có nền tảng để học tiếp về routing, firewall, load balancer, CDN và nhiều chủ đề network nâng cao hơn.</p>
+    <p>Nắm chắc bốn phần nền này rồi thì sau này đọc tới load balancer, reverse proxy, firewall hay CDN sẽ thấy mọi thứ khớp với nhau dễ hiểu hơn nhiều. Nếu có chỗ nào thấy còn lấn cấn hoặc muốn mình viết sâu hơn phần nào, nhắn ở khung bình luận bên dưới nhé :)</p>
 
     <!-- POST_BODY_END -->
   </article>
@@ -169,6 +157,7 @@
   <site-footer root-path="../"></site-footer>
 
   <script src="../assets/js/site-config.js"></script>
+  <script src="../assets/js/posts.js?v=20260826"></script>
   <script src="../assets/js/components.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/comments.js?v=20260826"></script>
