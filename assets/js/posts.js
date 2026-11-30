@@ -32,12 +32,12 @@ const BLOG_POSTS = [
   {
     slug: "ai-tuong-lai",
     title: "Mình Không Dùng Một AI — Mình Xây Một Team AI",
-    excerpt: "Mình từng nghĩ chỉ cần một AI là đủ, nhưng sau đó mình nhận ra rằng việc sử dụng một nhóm AI với các vai trò khác nhau lại hiệu quả hơn.",
+    excerpt: "Thay vì tìm một con AI làm được tất cả, mình chia việc cho ChatGPT, Gemini và Claude theo đúng thế mạnh của từng công cụ.",
     categorySlug: "cong-nghe",
     categoryName: "Công nghệ",
     cover: "assets/img/posts/AI-1.png",
     date: "26 Th8",
-    readingTime: 20
+    readingTime: 7
   },
   {
     slug: "cache-la-gi",

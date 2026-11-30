@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mình Không Dùng Một AI — Mình Xây Một Team AI — D-Blog</title>
-  <meta name="description" content="Câu chuyện về cách mình chuyển từ dùng một AI cho tất cả, sang xây một 'team AI' — mỗi con đảm nhiệm đúng phần việc nó làm tốt nhất.">
+  <title>Mình Không Dùng Một AI — Mình Xây Một Team AI — D-Insights</title>
+  <meta name="description" content="Thay vì tìm một con AI làm được tất cả, mình chia việc cho ChatGPT, Gemini và Claude theo đúng thế mạnh của từng công cụ.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -27,10 +27,10 @@
       <span class="hero__meta-dot"></span>
       <span>26 Tháng 8, 2026</span>
       <span class="hero__meta-dot"></span>
-      <span>20 phút đọc</span>
+      <span>7 phút đọc</span>
     </div>
     <div class="hero__cover">
-      <img src="../assets/img/posts/AI-1.png" alt="Một người ngồi giữa ba nhân vật AI, mỗi con đang làm một việc khác nhau">
+      <img src="../assets/img/posts/AI-1.png" alt="Một người ngồi giữa ba nhân vật AI, mỗi con đảm nhận một việc khác nhau">
     </div>
   </section>
 
@@ -38,151 +38,89 @@
   <article class="post-body">
     <!-- POST_BODY_START -->
 
-    <h2>Mình từng nghĩ chỉ cần một AI là đủ</h2>
-    <p>Trước đây mình cũng như phần lớn mọi người: chọn một con AI thấy hợp nhất, rồi dùng nó cho tất cả. Viết → nó. Học → nó. Brainstorm → nó. Research → vẫn nó. Mình từng nghĩ vấn đề chỉ đơn giản là tìm ra "con AI tốt nhất". Hoá ra không phải vậy.</p>
+    <h2>Chuyện bắt đầu từ một cái banner hơi "nhựa"</h2>
+    <p>Hồi mới làm cái blog này, mình cũng giống đa số mọi người: chọn đúng một con AI thấy thuận tay rồi giao cho nó làm hết. Hỏi bài, viết nháp, tìm tài liệu, brainstorm ý tưởng... cái gì cũng đổ vào một chỗ. Mình từng nghĩ cứ tìm được con "xịn nhất" là xong.</p>
 
-    <p>Có hôm mình nhờ Gemini tạo thử chiếc banner cho Blog này. Kết quả nhận về một chiếc ảnh trông khá... "nhựa", đậm chất công nghiệp và nhìn phát biết ngay AI làm =))</p>
-
-    <p>Đang ngồi chê thì mình nói chuyện với một chị đồng nghiệp. Chị ấy khuyên thử vứt sang ChatGPT để gen ảnh xem sao. Tiện thể, chị kể luôn chuyện bản thân đang dùng phối hợp hẳn 3 con AI cho 3 công đoạn khác nhau trong công việc. Đó chính là khoảnh khắc "khai sáng" khiến mình bắt đầu tư duy lại về cách xài tool.</p>
-    
-    <h2>Người chị đã đổi cách mình dùng AI</h2>
-    <p>Chị kể, rất tự nhiên, như thể đó là điều hiển nhiên ai cũng nên làm:</p>
+    <p>Cho tới hôm mình nhờ Gemini vẽ hộ cái banner cho blog. Kết quả trả về nhìn khá "nhựa", đậm mùi ảnh AI công nghiệp nên mình ngồi than với một chị đồng nghiệp. Chị bảo thử vứt sang ChatGPT xem sao, rồi tiện miệng kể luôn cách chị đang xài cùng lúc ba con AI cho ba khâu khác nhau:</p>
 
     <blockquote>
-      <p>Không biết có phải do train ChatGPT lâu không, nhưng khi mình cho nó đủ memory, nó là đứa hiểu mình nhất.</p>
+      <p>ChatGPT dùng để nói chuyện và bóc tách vấn đề. Gemini cho đi tìm tài liệu. Gom đủ hết rồi thì đẩy qua Claude chốt lại.</p>
     </blockquote>
 
-    <p>Rồi chị giải thích tiếp, gọn gàng như đang mô tả một quy trình đã chạy trơn tru từ lâu:</p>
+    <p>Nghe lần đầu mình thấy hơi cồng kềnh. Làm có mỗi một việc mà phải chuyển qua chuyển lại tận ba tab thì có rảnh quá không? Nhưng tới lúc làm thử thật, mình mới thấy nó đỡ mệt hơn hẳn: đỡ phải gồng ép một công cụ làm thứ nó không giỏi.</p>
 
-    <blockquote>
-      <p>ChatGPT mạnh ở chỗ hiểu ngôn ngữ và bóc tách vấn đề. Gemini thì đi research. Có dữ liệu rồi thì đưa Claude chốt lại.</p>
-    </blockquote>
+    <h2>Mình chia việc cho 3 con như thế nào</h2>
+    <p>Dùng song song một thời gian, mình không còn hay hỏi "con nào thông minh hơn" nữa, mà để ý nhiều hơn tới cách mỗi con phản ứng với cùng một kiểu yêu cầu. Dưới đây là cách mình đang phân vai <em>(hoàn toàn theo thói quen cá nhân của mình thôi, không phải bảng xếp hạng cố định)</em>:</p>
 
-    <p>Lúc đầu mình thấy hơi... rườm rà. Ba con AI cho một việc, nghe cứ như đi họp 3 phòng ban chỉ để duyệt một cái email. Nhưng thử mới thấy: mỗi con làm đúng phần việc của nó, không đứa nào phải "gánh" việc không hợp với nó.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Công cụ</th>
+          <th>Vai trò chính</th>
+          <th>Mình hay gọi lúc nào</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ChatGPT</strong></td>
+          <td>Gỡ rối &amp; biên tập</td>
+          <td>Ý tưởng còn lộn xộn, cần người hỏi ngược lại, hoặc cần tỉa văn cho tự nhiên</td>
+        </tr>
+        <tr>
+          <td><strong>Gemini</strong></td>
+          <td>Tìm nguồn &amp; đọc hỗn hợp</td>
+          <td>Cần tra cứu nhiều trang web, đọc chung ảnh chụp ghi chú, PDF, bảng biểu</td>
+        </tr>
+        <tr>
+          <td><strong>Claude</strong></td>
+          <td>Lọc ý &amp; chốt cấu trúc</td>
+          <td>Thông tin đang bị ngợp, cần gom gọn thành dàn ý mạch lạc, đi thẳng trọng tâm</td>
+        </tr>
+      </tbody>
+    </table>
 
-    <h2>Nhận ra: AI khác nhau không chỉ ở mức "thông minh"</h2>
-    <p>Sau khi dùng cả ba một thời gian, mình nhận ra thứ khác nhau không phải là "con nào giỏi hơn", mà là <strong>cách mỗi con tiếp cận một vấn đề</strong>. Và đây là cách <em>mình đang phân vai</em> trong workflow của mình, chứ không phải bảng xếp hạng cố định cho mọi người.</p>
+    <h3>1. ChatGPT — đứa chịu nghe mình nói lộn xộn</h3>
+    <p>Điểm mình thích nhất ở ChatGPT là nó khá "bắt sóng" được ngay cả khi mình diễn đạt rất cụt ngủn. Nhiều lúc học một khái niệm mới, mình chỉ nhắn đại kiểu: <em>"Sao làm quen cách A rồi qua B thấy cứ cấn cấn thế nào ấy"</em>. Nó thường không chỉ giảng lại định nghĩa của B, mà chỉ thẳng ra là mình đang mang thói quen tư duy cũ áp sang chỗ mới nên mới vướng.</p>
 
-    <ul>
-      <li><strong>ChatGPT</strong> — hiểu mình → hiểu vấn đề → bóc tách vấn đề</li>
-      <li><strong>Gemini</strong> — đi tìm → gom dữ liệu → xử lý nhiều input</li>
-      <li><strong>Claude</strong> — lọc → phân tích → chốt</li>
-    </ul>
+    <p>Một phần cũng vì mình dùng nó lâu nhất, có lưu sẵn một ít ngữ cảnh trong phần Memory (hiểu đơn giản là vài ghi chú về sở thích và cách làm việc của mình được tự động nhét vào đầu mỗi cuộc trò chuyện, chứ không phải mô hình tự đổi "não" riêng cho mình đâu). Nhờ vậy, khi cần viết lại một đoạn cho đỡ cứng và bớt "mùi văn mẫu", ChatGPT thường cho ra giọng gần với cách mình hay nói nhất.</p>
 
-    <p>Cùng một câu hỏi "Nên định giá sản phẩm freelance thế nào?" — ChatGPT hỏi ngược lại để hiểu rõ hoàn cảnh của mình trước khi trả lời; Gemini liệt kê ngay một loạt case study và số liệu thị trường; Claude thì tóm gọn thành 3 hướng định giá kèm ưu nhược điểm, không lan man.</p>
+    <h3>2. Gemini — đứa chịu khó đào dữ liệu</h3>
+    <p>Mỗi lần định viết một bài nghiêm túc hơn một chút, thứ nằm trước mặt mình hiếm khi là trang giấy trắng. Thường nó là một mớ hỗn độn: vài file PDF dài, mươi tấm ảnh chụp bảng ghi chú nguệch ngoạc, cộng thêm mấy link bài đọc dở.</p>
 
-    <h2>ChatGPT — con AI "hiểu mình" nhất</h2>
+    <p>Khâu đó mình hay đẩy hết sang Gemini. Nó làm khá tốt việc đọc nhiều loại tệp cùng lúc rồi gom thành một bản nháp thô, và tính năng Deep Research cũng tiện khi cần quét nhanh nhiều nguồn trên mạng để đối chiếu góc nhìn. Nhược điểm theo cảm nhận của mình là câu trả lời đôi khi hơi "lạnh" và ít cá nhân hóa hơn ChatGPT — nhưng bù lại, những lúc cần một góc nhìn khách quan, không bị hùa theo suy nghĩ sẵn có của mình, mình lại thích hỏi Gemini.</p>
 
-    <h3>Không phải vì nó luôn đúng nhất</h3>
-    <p>Mà vì nó hiểu mình đang hỏi cái gì — kể cả khi mình diễn đạt rất lộn xộn.</p>
+    <h3>3. Claude — đứa biết cắt bỏ phần thừa</h3>
+    <p>Tìm nhiều tài liệu quá cũng có cái khổ: đọc xong một hồi bị ngợp, cái gì cũng thấy hay nên muốn nhét hết vào bài. Lúc đó mình mới mở Claude.</p>
 
-    <p>Mình từng nhắn kiểu: "Sao em không hiểu cái này vậy, làm A quen rồi qua B là rối." ChatGPT không chỉ giải thích B — nó chỉ ra: "Vì bạn đang quen tư duy theo A, nên khi chuyển sang B, bạn vô tình mang mental model (thói quen tư duy) cũ vào, dẫn đến bị vướng ở bước X."</p>
+    <p>So với hai con kia, Claude hợp nhất với việc nhìn vào một đống ghi chú rời rạc rồi sắp xếp lại thành cấu trúc rõ ràng. Có lần mình research đủ thứ quan điểm xoay quanh chuyện <em>"đi làm rồi có nên học tiếp lên đại học nữa không"</em>, note ra dài ngoằng mà vẫn rối. Quăng hết vào Claude, nó lọc lại còn đúng 4 điểm cốt lõi cần cân nhắc, ngắn gọn và đi thẳng vào vấn đề.</p>
 
-    <p>Trực quan hơn nhé, hãy lấy ví dụ về <strong>"Cánh cửa Norman" (Norman Door)</strong> — một thuật ngữ nổi tiếng trong cuốn sách <em>The Design of Everyday Things</em> của Giáo sư Don Norman. Đã bao giờ bạn đứng trước cửa kính một quán cà phê, thấy dán chữ <strong>"ĐẨY"</strong> to đùng nhưng bạn vẫn cứ ra sức... nắm tay cầm để kéo?</p>
+    <p>Tất nhiên Claude cũng không hoàn hảo. Mình thấy nó hay trả lời hơi chuẩn mực quá mức, nhất là khi cần dịch thuật hoặc viết những đoạn mang sắc thái đời thường. Nên thường mình chỉ dùng nó để dựng khung và chốt ý, chứ ít khi copy nguyên văn ra dùng luôn.</p>
 
-    <p>Một người bình thường sẽ bảo: <em>"Bạn không biết đọc chữ à?"</em>. Nhưng ChatGPT sẽ thấu hiểu giống như một nhà tâm lý học: <em>"Bạn không sai. Lỗi là do cánh cửa đó gắn một cái tay nắm dọc to bản — thứ mà não bộ bạn từ nhỏ đã mặc định (mental model) là dùng để 'kéo'. Khi thói quen vật lý mâu thuẫn với dòng chữ, cơ thể bạn sẽ tự động làm theo thói quen cũ."</em></p>
-
-    <blockquote>
-      <p>Nó không chỉ giải thích "cái gì". Nó giúp mình hiểu "vì sao mình không hiểu".</p>
-    </blockquote>
-
-    <p>Lúc mình học cách viết prompt cho công việc thiết kế, ChatGPT không đưa công thức chung chung — nó hỏi lại mình từng làm ngành gì trước đây, rồi giải thích khái niệm mới bằng chính ví dụ trong ngành cũ của mình. Dễ hiểu hẳn.</p>
-
-    <h3>Memory / Cá nhân hóa</h3>
-    <p>Cá nhân hóa của AI không chỉ đến từ vài thông tin mình tự khai báo. Với ChatGPT, Memory và các thiết lập như Custom Instructions có thể giúp hệ thống sử dụng những thông tin liên quan về sở thích, cách làm việc và các cuộc trò chuyện trước đó để phản hồi phù hợp hơn với mình.</p>
-    
-    <p>Điểm quan trọng là <strong>Memory không đồng nghĩa với việc mô hình tự thay đổi tham số (weights) của riêng mình sau mỗi cuộc trò chuyện</strong>. Đúng hơn, hệ thống có thể chọn lọc hoặc truy xuất những thông tin liên quan rồi đưa chúng vào ngữ cảnh của lượt hỏi hiện tại. Vì vậy, khi mình hỏi một câu ngắn, câu trả lời có thể vẫn mang nhiều dấu ấn quen thuộc mà không cần mình nhắc lại mọi thứ từ đầu.</p>
-    
-    <p>Cũng cần tách <strong>Session / Context Window</strong> khỏi Memory. Các tin nhắn trong cùng một cuộc trò chuyện cung cấp ngữ cảnh cho lượt trả lời hiện tại; còn Memory là lớp cá nhân hóa có thể sử dụng thông tin từ những tương tác trước đó. Hai thứ phối hợp với nhau, nhưng không phải là một.</p>
-    
-    <p><em><strong>Trực quan hơn nhé:</strong></em> Điều này giống hệt như cách một <strong>barista (nhân viên pha chế)</strong> quen thuộc tại quán cà phê ruột ghi nhớ sở thích của bạn. Thay vì mỗi lần bước vào quán bạn đều phải đọc lại một tràng dài: <em>"Cho một ly espresso, ít đá, bỏ đường, thêm một chút sữa tươi"</em>, người barista chỉ cần nhìn thấy bạn đẩy cửa bước vào là tự động thao tác đúng ý hệt như những lần trước. Trong tâm lý học nhận thức, đây gọi là cơ chế <strong>Schema Activation (Cấu trúc tri thức sẵn có)</strong> — nơi não bộ bỏ qua các bước giải thích rườm rà ban đầu nhờ vào dữ liệu quá khứ đã được lưu trữ sẵn.</p>
-
-    <p>Trong thực tế triển khai, mỗi con AI có một điểm mạnh riêng:</p>
-    <ul>
-        <li><strong>Claude:</strong> Xử lý văn bản dài rất mạch lạc, cấu trúc rõ ràng, phù hợp để dựng khung sườn hoặc viết bản nháp ban đầu — <strong>Outline</strong>.</li>
-        <li><strong>ChatGPT:</strong> Linh hoạt hơn ở lớp từ vựng cấp câu đơn, hạn chế tối đa các lỗi văn phong cứng nhắc — <strong>AI-isms</strong>, phù hợp để tinh chỉnh và gọt giũa câu chữ ở bước cuối cùng.</li>
-    </ul>
-
-    <h2>Gemini — người đi đào dữ liệu</h2>
-    <p>"Hiểu mình" không có nghĩa là làm tốt mọi việc. Mà là biết rõ mình mạnh yếu ở đâu để hành xử khôn ngoan.</p>
-    <p>Giống như việc bạn giao việc thuyết trình cho một thành viên sợ giao tiếp trong nhóm vậy. Họ sẽ không thể làm tốt được việc thuyết trình.</p>
-
-    <h3>Research</h3>
-    <p>Viết một bài blog nghiêm túc thường không bắt đầu từ trang giấy trắng — nó bắt đầu từ một đống hỗn độn: vài file PDF dài cả chục trang, chục tấm screenshot chụp vội, vài ghi chú cũ nằm quên trong Drive từ tháng trước. Cái khó không phải là đọc từng thứ một, mà là phải đọc hết cùng lúc để thấy được bức tranh chung.</p>
-    <p>Đây là chỗ mình thấy Gemini đặc biệt tiện: mình có thể đưa nhiều nguồn vào cùng một workflow nghiên cứu, thay vì phải tóm tắt và ráp từng phần trước. Gemini hiện có Deep Research, có thể dùng Google Search làm nguồn mặc định, đồng thời cho phép thêm nguồn như Gmail, Drive, tệp tải lên hoặc NotebookLM.</p>
-
-    <h3>Đọc ảnh / nhiều file cùng lúc</h3>
-    <p>Có lần sau một buổi họp, mình có gần 20 tấm ảnh chụp bảng ghi chú viết tay — chữ nguệch ngoạc, mũi tên chằng chịt, đúng kiểu ghi vội giữa cuộc họp. Mình quăng hết vào Gemini, nhờ nó gom lại thành một bản outline. Nó ra kết quả rất nhanh, đủ ý chính, dù cách trình bày còn hơi thô, chưa "đẹp".</p>
-    <p>Vài lần thử với những kiểu input hỗn hợp khác — vừa ảnh vừa văn bản, vừa bảng biểu — mình thấy Gemini khá thoải mái khi phải xử lý nhiều nguồn và nhiều định dạng trong cùng một workflow. Nhưng đây vẫn là <em>trải nghiệm của mình</em>, không phải kết luận rằng càng nhiều input thì Gemini luôn xử lý tốt hơn các model khác. Đây có lẽ là lý do mình hay gọi nó là con AI "ăn tạp" nhất trong ba đứa.</p>
-
-    <h3>Điểm mình thấy khác: cảm giác cá nhân hoá</h3>
-    <p>Ở thời điểm mình dùng và trong workflow này, Gemini thường cho mình cảm giác ít "quen" hơn ChatGPT. Câu trả lời có thể rất đúng và hợp lý, nhưng đôi khi vẫn giống như đang trả lời cho một người dùng bất kỳ hơn là cho riêng mình.</p>
-    <p>Đây là trải nghiệm cá nhân chứ không phải một giới hạn kỹ thuật cố định của Gemini. Bản thân Gemini hiện đã có tính năng cá nhân hóa dựa trên memory của các cuộc trò chuyện trước, hướng dẫn của người dùng và một số dữ liệu từ các ứng dụng Google được kết nối.</p>
-    <p>Nhưng chính cái "vô cảm" đó, trong một số trường hợp, lại là lợi thế. Lúc mình cần một góc nhìn không bị lệch bởi cách mình đã quen nghĩ, không bị ảnh hưởng bởi những gì mình từng nói trước đó — thì Gemini lại đúng là con phù hợp nhất để hỏi.</p>
-    
-    <h2>Claude — người ngồi cuối bàn để chốt hạ</h2>
-    <p>Dữ liệu thì Gemini đã cào xong, một đống ngồn ngộn nằm đấy. Vấn đề mới lại nảy sinh: thông tin nhiều quá đâm ra tẩu hỏa nhập ma, không biết nên giữ gì, bỏ gì. Đây chính là lúc mình thường gọi tới Claude — một công cụ mà trong trải nghiệm của mình rất hợp với khâu lọc, tổng hợp và chốt lại.</p>
-
-    <h3>Khả năng tóm gọn và cấu trúc hóa (Structuring)</h3>
-    <p>Trong cách mình dùng, ChatGPT đôi khi mải hót nên hơi lan man, Gemini thì thiên về việc mở rộng và gom dữ liệu. Claude lại cho mình cảm giác hợp với bước "đóng khung" vấn đề: nhìn một đống thông tin rồi hỏi xem rốt cuộc phần nào đáng giữ.</p>
-
-    <p><strong>Ví dụ thực tế:</strong> Lên lịch trình đi du lịch.</p>
-    <ul>
-        <li><strong>Khi thiếu người chốt (Bão thông tin):</strong> Bạn chuẩn bị đi Đà Lạt. Bạn lướt TikTok, đọc review trên các group Facebook, lưu lại cơ man nào là bài viết. Kết quả là bạn gom được một cái list "thập cẩm" gồm 20 quán cafe sống ảo, 15 hàng ăn, 10 điểm check-in. Lịch trình bị nhồi nhét đặc kín từ 6h sáng đến 12h đêm. Nhìn vào đống dữ liệu đó, bạn bị ngợp, rối trí và chẳng biết phải chốt cái gì.</li>
-        <li><strong>Cái bạn thực sự cần (Claude):</strong> Một đứa bạn thổ địa chuyên đi phượt. Nó nhìn lướt qua cái list dài 3 trang giấy của bạn, thẳng tay gạch bỏ 80% và chốt hạ: <em>"Đi có 3 ngày 2 đêm, sức đâu mà chạy xe cho hết. Tóm lại: Sáng loanh quanh khu trung tâm thì ăn quán A, chiều tiện đường tạt qua điểm B, tối lạnh thì ngồi quán C. Giữ đúng 3 gạch đầu dòng này cho tao, cấm lan man."</em></li>
-    </ul>
-
-    <p><strong>Bài học ngắn gọn:</strong> Lần đó, sau một buổi research tung tóe đủ thứ luận điểm về chủ đề <em>"Đi làm có kinh nghiệm rồi có nên học lên đại học nữa không?"</em>, mình quăng sạch đống note lộn xộn đó cho Claude. Nó băm nhỏ mọi thứ và trả về đúng 4 yếu tố cần cân nhắc. Không thừa một chữ, không thiếu một ý, hoàn toàn không vòng vo.</p>
-
-    <h3>Khi nào thì Claude hợp với mình?</h3>
-    <p>Khi mình mù tịt và cần ai đó rạch ròi giảng giải bản chất của một vấn đề phức tạp, Claude thường cho mình một câu trả lời rất rõ và có cấu trúc. Nhưng khi mình cần một câu trả lời mang đậm dấu ấn cá nhân, đúng với hoàn cảnh, tính cách và "cái nết" riêng của mình, mình vẫn quay về với ChatGPT.</p>
-
-    <blockquote>
-      <p>Dễ hiểu về mặt lý thuyết không đồng nghĩa với việc dễ dàng áp dụng vào thực tế của chính mình.</p>
-    </blockquote>
-    <p><em><strong>Ví dụ thực tế:</strong></em> Công thức giảm cân về mặt lý thuyết cực kỳ dễ hiểu: "thâm hụt calo, bớt ăn đồ ngọt và tập thể dục mỗi ngày"; nhưng khi áp dụng vào thực tế của một người hay thức đêm chạy deadline, căng thẳng cần trà sữa giải tỏa và có tiền sử đau dạ dày thì cái lý thuyết chuẩn mực kia lập tức bị gãy đổ vì không "uốn" theo đúng nết sinh hoạt của họ.</p>
-
-    <h3>Claude không hoàn hảo</h3>
-    <p>Sự chuẩn mực đôi khi lại là con dao hai lưỡi. Trong trải nghiệm của mình, Claude đôi khi cho bản dịch hơi chuẩn mực và thiếu độ đời thường. Khi cần một bản dịch có hồn, có sắc thái và uyển chuyển hơn, mình thường nhờ thêm công cụ khác.</p>
-
-    <p>Chốt lại: Một người chơi hệ AI khôn ngoan không nhất thiết phải nhồi nhét, xài bằng hết mọi công cụ trên đời. Nhưng khi bạn quyết định gạch tên một công cụ nào đó khỏi workflow của mình, hãy đảm bảo bạn làm thế vì đã hiểu rõ điểm yếu của nó — chứ đừng bỉ bôi chỉ vì nghe đồn nó đã "lỗi thời".</p>
-    <h2>Đây mới là workflow mình đang dùng</h2>
-    <p>Case study cụ thể — viết một bài blog về chủ đề mình chưa hiểu rõ:</p>
+    <h2>Quy trình 4 bước mình hay dùng khi viết một bài</h2>
+    <p>Để dễ hình dung, khi cần viết một bài blog về chủ đề mình mới tìm hiểu sơ sơ, mình thường đi qua đúng 4 chặng:</p>
 
     <ol>
-      <li><strong>ChatGPT</strong> — "Mình đang nghĩ gì?" → brainstorm, bóc tách vấn đề, dựng outline sơ bộ, xác định cái gì còn thiếu.</li>
-      <li><strong>Gemini</strong> — "Thực tế có những gì?" → research, đọc tài liệu, gom nguồn, xử lý nhiều file cùng lúc.</li>
-      <li><strong>Claude</strong> — "Rốt cuộc cái gì đáng giữ?" → phân tích, lọc, tóm tắt, chốt luận điểm.</li>
-      <li><strong>ChatGPT (quay lại)</strong> — "Làm sao nói đúng theo cách của mình?" → viết, tỉa văn, cá nhân hoá, ra bản cuối.</li>
+      <li><strong>Mở ChatGPT trước:</strong> Kể lộn xộn thứ mình đang nghĩ trong đầu để tìm góc tiếp cận và xem mình đang hổng chỗ nào.</li>
+      <li><strong>Chuyển sang Gemini:</strong> Tra thêm tài liệu, số liệu hoặc quăng mấy file ghi chú/ảnh chụp vào để gom đủ nguyên liệu.</li>
+      <li><strong>Đưa qua Claude:</strong> Lọc bớt ý thừa, sắp lại bố cục xem mục nào đi trước, mục nào đi sau cho mạch lạc.</li>
+      <li><strong>Tự viết &amp; nhờ ChatGPT rà lại:</strong> Tự triển khai theo ý mình, rồi nhờ rà lỗi diễn đạt hoặc gợi ý cách nói tự nhiên hơn ở mấy chỗ bị khô.</li>
     </ol>
 
-    <p>Khi viết bài này, mình bắt đầu bằng việc kể lộn xộn cho ChatGPT nghe ý tưởng "muốn viết về việc dùng nhiều AI". Nó giúp mình thấy góc kể chuyện hay hơn góc so sánh. Sau đó mình nhờ Gemini tìm thêm vài case tương tự trên mạng để đối chiếu góc nhìn. Cuối cùng đưa hết cho Claude để chốt thành dàn ý có cấu trúc rõ ràng như bài này.</p>
+    <p>Nghe thì có vẻ 4 bước, nhưng thực ra chỉ mất vài phút chuyển qua lại, đổi lại sản phẩm cuối cùng đỡ bị lan man và cũng đỡ mang cảm giác "đọc một câu biết ngay AI viết".</p>
 
-    <h2>Không phải "3 AI làm thay mình" — mà là một team ảo</h2>
-    <p>Sau một thời gian, mình nhận ra: mình không thực sự "dùng 3 AI". Mình đang xây cho mình một đội ngũ ảo.</p>
+    <h2>Nói thật: con nào mình mở nhiều nhất trong ngày?</h2>
+    <p>Nếu đếm số lần bấm vào app mỗi ngày thì vẫn là ChatGPT — nhưng phần lớn là cho chuyện lặt vặt chứ không phải công việc. Như đợt trước mình bị mỏi cơ liên tục không rõ nguyên nhân, việc đầu tiên mình làm là nhắn hỏi nó xem có khả năng bị gì (sau này đi cấp cứu mới biết là <a href="tam-quan-trong-cua-kali.html">tụt kali máu nặng</a>). Những lúc như vậy mình không cần một quy trình bài bản, chỉ cần một chỗ để hỏi nhanh và khoanh vùng vấn đề.</p>
 
-    <blockquote>
-      <p>AI không thay mình suy nghĩ. Nó giúp mình chia nhỏ quá trình suy nghĩ thành những việc mà từng con làm tốt nhất.</p>
-    </blockquote>
+    <p>Còn khi thực sự bắt tay vào làm một bài viết, một tài liệu hay một quyết định quan trọng, việc tách nhỏ từng khâu cho đúng công cụ mới phát huy tác dụng rõ nhất.</p>
 
-    <h2>Vậy có phải ChatGPT là "tốt nhất" không?</h2>
-    <p>Không — và đây là chỗ cần nói rõ, vì nhìn tần suất mở app thì câu trả lời dễ gây hiểu lầm. Nếu tính số lần bấm vào trong một ngày, ChatGPT vẫn là con mình mở nhiều nhất — không phải cho công việc, mà cho đủ thứ lặt vặt kiểu đời thường. Có đợt mình bị mỏi cơ liên tục không rõ nguyên nhân, việc đầu tiên mình làm là hỏi ChatGPT — nó hỏi lại triệu chứng, gợi ý vài khả năng, trong đó có khả năng do hạ kali. Kiểu câu hỏi đó không cần một quy trình rành mạch, chỉ cần một người "nói chuyện" đủ hiểu để giúp mình định hình vấn đề.</p>
-
-    <p>Nhưng tần suất mở app không phải là thứ bài này đang nói tới. Cái mình muốn nói là: trong quy trình làm ra một thứ gì đó — một bài viết, một quyết định, một tài liệu — mình thường <strong>phân vai theo từng chặng</strong>. ChatGPT vẫn luôn là con mình mở đầu tiên khi cần *hiểu* một vấn đề, bất kể đó là việc mỏi cơ hay một khái niệm thiết kế mới. Còn khi đã đủ dữ liệu, đủ ý, chỉ còn việc chốt lại cho gọn — ví dụ như bài này — thì Claude mới là con được gọi tới, đúng một vai trò hẹp, không lấn sang việc "hiểu" hay "tìm" của hai con kia.</p>
-
-    <p>Nói cách khác: mình dùng ChatGPT nhiều hơn về số lần, nhưng đó là vì phần lớn câu hỏi trong ngày là những câu hỏi cần được <em>hiểu</em>. Còn trong workflow này, mỗi con được mình ưu tiên ở một chặng khác nhau — không phải vì nó chỉ làm được đúng một việc, mà vì mình thấy nó phù hợp nhất với chặng đó.</p>
     <hr>
 
-    <h2>Kết bài</h2>
-    <p>Trước đây mình luôn đi tìm một AI tốt nhất. Bây giờ mình lại hỏi một câu khác: "Việc này nên giao cho con nào?"</p>
+    <h2>Kết lại</h2>
+    <p>Trước đây mình cứ loay hoay đi tìm một con AI tốt nhất cho mọi việc. Giờ thì đỡ đau đầu hơn: trước khi gõ prompt, mình chỉ tự hỏi đúng một câu là <em>"khâu này nên nhờ con nào?"</em>.</p>
 
-    <p>ChatGPT giúp mình hiểu.<br>
-    Gemini giúp mình tìm.<br>
-    Claude giúp mình chốt.</p>
+    <p>ChatGPT giúp mình gỡ rối, Gemini giúp mình tìm nguồn, Claude giúp mình chốt lại cho gọn — còn phần suy nghĩ và quyết định cuối cùng thì vẫn phải là của mình.</p>
 
-    <p>Còn mình — quyết định cuối cùng vẫn là của mình.</p>
-
-    <p>Còn bạn thì sao? Bạn đang dùng một AI cho tất cả mọi việc, hay cũng đã có sẵn một "team AI" riêng rồi? Kể mình nghe ở phần bình luận bên dưới :)</p>
+    <p>Còn bạn thì sao? Bạn trung thành với một con AI duy nhất hay cũng hay chia việc ra nhiều nơi như mình? Kể mình nghe ở phần bình luận bên dưới nhé :)</p>
 
     <!-- POST_BODY_END -->
   </article>
@@ -190,6 +128,7 @@
   <site-footer root-path="../"></site-footer>
 
   <script src="../assets/js/site-config.js"></script>
+  <script src="../assets/js/posts.js?v=20260826"></script>
   <script src="../assets/js/components.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/comments.js?v=20260826"></script>
